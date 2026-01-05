@@ -38,7 +38,14 @@ build/
 ### Mac OS ###
 .DS_Store
 
-.allure
-.idea
-.mvn
-target
+# Allure Reports (generated files only, keep config)
+allure-report/
+allure-results/
+
+# Maven build output
+target/
+
+# IDE
+.idea/workspace.xml
+.idea/usage.statistics.xml
+.idea/tasks.xml
