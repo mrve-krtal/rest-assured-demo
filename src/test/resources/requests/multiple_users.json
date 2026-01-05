@@ -1,0 +1,18 @@
+[
+  {
+    "name": "Mehmet Kaya",
+    "username": "mehmetkaya",
+    "email": "mehmet@example.com"
+  },
+  {
+    "name": "Zeynep Özkan",
+    "username": "zeynepozkan",
+    "email": "zeynep@example.com"
+  },
+  {
+    "name": "Can Arslan",
+    "username": "canarslan",
+    "email": "can@example.com"
+  }
+]
+
