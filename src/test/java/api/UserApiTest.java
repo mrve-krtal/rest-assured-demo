@@ -832,7 +832,6 @@ public class UserApiTest extends BaseApiTest {
         System.out.println("✅ Spec üzerine ekstra ayarlar eklendi!\n");
     }
 
-    
     @Test
     @DisplayName("Özel RequestSpecification oluştur")
     @Story("Dinamik RequestSpecification")
