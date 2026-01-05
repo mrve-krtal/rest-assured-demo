@@ -292,7 +292,6 @@ public class PostApiTest extends BaseApiTest {
         System.out.println(response.asPrettyString());
     }
 
-    // Post yorumlarını çekme
     @Test
     @DisplayName("Post yorumlarını getir")
     @Story("Yorum Yönetimi")
