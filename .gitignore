@@ -41,6 +41,7 @@ build/
 # Allure Reports (generated files only, keep config)
 allure-report/
 allure-results/
+.allure
 
 # Maven build output
 target/

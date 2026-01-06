@@ -111,6 +111,7 @@ rest-assured-demo/
 │   └── test/
 │       ├── java/api/
 │       │   ├── BaseApiTest.java           # 🏗️ Base sınıf
+│       │   ├── RestAssured101Test.java    # 🎓 REST Assured 101 (Başlangıç Rehberi)
 │       │   ├── UserApiTest.java           # 👤 30+ user testleri
 │       │   ├── PostApiTest.java           # 📝 10+ post testleri
 │       │   ├── DynamicRequestApiTest.java # 📁 20+ JSON testleri
@@ -248,6 +249,99 @@ mvn allure:report
 - JavaDoc blokları eklemeyin (annotations yeterli)
 - Hard-coded değerler kullanmayın
 - Kod tekrarı yapmayın
+
+---
+
+## 🎓 REST Assured 101 - Başlangıç Rehberi
+
+**`RestAssured101Test.java`** - REST Assured'ı sıfırdan öğrenmek isteyenler için!
+
+Bu test sınıfı, REST Assured kullanımını tek bir kapsamlı test case'i içinde öğretir. Hiçbir şey bilmiyormuş gibi baştan başlar ve tüm temel konuları kapsayan 12 bölümlük bir eğitim senaryosudur.
+
+### 📚 Kapsanan Konular
+
+#### 🔹 BÖLÜM 1-4: Temel HTTP İstekleri
+- ✅ **Basit GET İsteği** - `given-when-then` pattern
+- ✅ **Query Parameter** - URL'e parametre ekleme (`?_limit=3`)
+- ✅ **Path Parameter** - Dinamik URL kullanımı (`/users/{id}`)
+- ✅ **Header Kullanımı** - Request/Response header yönetimi
+
+#### 🔹 BÖLÜM 5-7: CRUD İşlemleri
+- ✅ **POST İsteği** - Yeni kayıt oluşturma (JSON body)
+- ✅ **PUT İsteği** - Tam güncelleme
+- ✅ **PATCH İsteği** - Kısmi güncelleme
+- ✅ **DELETE İsteği** - Kayıt silme
+
+#### 🔹 BÖLÜM 8-9: Doğrulama ve Veri Çekme
+- ✅ **Hamcrest Matchers** - `greaterThan`, `lessThan`, `hasItem`, `notNullValue`
+- ✅ **JsonPath** - Response'dan veri extraction
+
+#### 🔹 BÖLÜM 10-12: İleri Seviye
+- ✅ **RequestSpecification** - Tekrar kullanılabilir istekler
+- ✅ **Response Time** - Performans kontrolü
+- ✅ **Logging** - `.log().all()`, `.log().body()`, `.log().headers()`
+
+### 🚀 Nasıl Çalıştırılır?
+
+```bash
+# Sadece REST Assured 101 testini çalıştır
+mvn test -Dtest=RestAssured101Test
+
+# Tüm çıktıları görmek için
+mvn test -Dtest=RestAssured101Test | less
+```
+
+### 📖 Kod Örneği
+
+```java
+@Test
+@DisplayName("REST Assured 101 - Kapsamlı Öğrenme Rehberi")
+void restAssured101_KapsamliOgrenmeSenaryosu() {
+    
+    // BÖLÜM 1: Basit GET İsteği
+    Response response = given()
+            .log().all()  // Tüm request detaylarını logla
+            .when()
+            .get("/users/1")
+            .then()
+            .log().all()  // Tüm response detaylarını logla
+            .statusCode(200)
+            .extract().response();
+    
+    // Response'dan veri çekme
+    int userId = response.jsonPath().getInt("id");
+    String userName = response.jsonPath().getString("name");
+    
+    // ... 11 bölüm daha!
+}
+```
+
+### 💡 Neden Bu Test?
+
+- 🎯 **Tek bir testte her şey** - 65+ satır yorum ile açıklamalı
+- 📝 **Konsol çıktıları** - Her bölümde ne olduğunu gösterir
+- 🔥 **Gerçek API** - JSONPlaceholder ile canlı testler
+- ✨ **Allure entegrasyonu** - Her bölüm ayrı step olarak raporlanır
+
+### 📊 Test Çıktısı
+
+```
+========== 🎉 REST ASSURED 101 TAMAMLANDI! 🎉 ==========
+✅ BÖLÜM 1: Basit GET İsteği
+✅ BÖLÜM 2: Query Parameter
+✅ BÖLÜM 3: Path Parameter
+✅ BÖLÜM 4: Header Kullanımı
+✅ BÖLÜM 5: POST İsteği (Create)
+✅ BÖLÜM 6: PUT İsteği (Full Update)
+✅ BÖLÜM 7: PATCH İsteği (Partial Update)
+✅ BÖLÜM 8: Hamcrest Matchers
+✅ BÖLÜM 9: JsonPath ile Veri Çekme
+✅ BÖLÜM 10: DELETE İsteği
+✅ BÖLÜM 11: RequestSpecification
+✅ BÖLÜM 12: Response Time Kontrolü
+
+🚀 Artık REST Assured kullanmaya hazırsınız!
+```
 
 ---
 
